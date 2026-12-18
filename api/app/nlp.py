@@ -9,8 +9,8 @@ from .config import get_settings
 logger = logging.getLogger(__name__)
 
 # Thèmes candidats. Clé = libellé stocké en base (français) ;
-# valeur = description envoyée au modèle, en anglais car c'est la langue
-# d'entraînement du modèle NLI. Plus la description est précise, meilleur
+# valeur = le modèle multilingue compare un post dans n'importe quelle langue à ces descriptions.
+# Plus la description est précise, meilleur
 # est le zero-shot.
 THEMES: dict[str, str] = {
     "solitude": "loneliness and social isolation",

@@ -19,6 +19,12 @@ class Settings(BaseSettings):
     #   SENTIMENT_MODEL=cardiffnlp/twitter-xlm-roberta-base-sentiment
     #   THEME_MODEL=MoritzLaurer/mDeBERTa-v3-base-mnli-xnli
 
+    # MongoDB : en local "localhost" ; dans Docker, ce sera "mongo" (nom du service)
+    mongo_uri: str = "mongodb://localhost:27017"
+    mongo_db: str = "depression_analysis"
+    mongo_collection: str = "posts"
+    
+    
     # Sentiment à 3 classes (positive / neutral / negative), DistilBERT multilingue
     sentiment_model: str = "lxyuan/distilbert-base-multilingual-cased-sentiments-student"
 

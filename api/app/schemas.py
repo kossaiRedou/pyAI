@@ -1,6 +1,6 @@
 """Schémas Pydantic : format des requêtes et des réponses de l'API."""
 from pydantic import BaseModel, Field
-
+from datetime import datetime
 
 class TextsRequest(BaseModel):
     """Corps de requête : une liste de textes à traiter."""
@@ -36,3 +36,30 @@ class AnalyzedText(CleanedText):
     sentiment: Sentiment
     themes: list[Theme]
     dominant_theme: str | None
+    
+    
+
+
+# ==============================
+# pour le stockage (pipeline scraper -> API -> MongoDB)
+# ==============================
+class RawPost(BaseModel):
+    """Un post tel qu'il arrive du scraper."""
+    post_id: str                       # identifiant du post sur la plateforme
+    source: str                        # "twitter", "facebook", "sample"...
+    text: str
+    author_id: str | None = None       # identifiant de l'auteur sur la plateforme
+    lang: str | None = None
+    created_at: datetime | None = None
+    url: str | None = None
+    metrics: dict = Field(default_factory=dict)  # likes, retweets...
+
+
+class ProcessRequest(BaseModel):
+    posts: list[RawPost] = Field(..., min_length=1, max_length=256)
+
+
+class ProcessResponse(BaseModel):
+    received: int   # posts reçus
+    inserted: int   # nouveaux posts analysés et enregistrés
+    skipped: int    # posts déjà présents en base (ou en double dans le lot) : écartés
