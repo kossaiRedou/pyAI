@@ -1,0 +1,5 @@
+# Nettoyage des textes : suppression fiable des emojis
+emoji>=2.10
+
+# Tests
+pytest>=8.0
