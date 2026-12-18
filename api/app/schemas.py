@@ -15,3 +15,24 @@ class CleanedText(BaseModel):
     clean_text: str        # pour les modèles NLP (casse et ponctuation conservées)
     normalized_text: str   # forme canonique (recherche, stats)
     hashtags: list[str]    # hashtags extraits avant nettoyage
+    
+    
+
+# ==============================
+# pour la partie NLP
+#===============================
+class Sentiment(BaseModel):
+    label: str    # positive / neutral / negative
+    score: float  # confiance du modèle (0 à 1)
+
+
+class Theme(BaseModel):
+    label: str    # ex. "solitude"
+    score: float
+
+
+class AnalyzedText(CleanedText):
+    """Hérite de CleanedText : on garde le nettoyage et on ajoute l'analyse."""
+    sentiment: Sentiment
+    themes: list[Theme]
+    dominant_theme: str | None

@@ -12,3 +12,9 @@ pydantic>=2.6               # validation des données entrantes et sortantes
 
 # Tests de l'API (TestClient de FastAPI)
 httpx>=0.27
+
+# NLP (torch est installé à part : version CPU, voir le Dockerfile à l'étape 7)
+transformers>=4.44,<5
+
+# Configuration par variables d'environnement
+pydantic-settings>=2.2
