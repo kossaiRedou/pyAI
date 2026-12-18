@@ -1,0 +1,54 @@
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Tests et couverture
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Modèles et cache Hugging Face (trop lourds pour Git)
+.cache/
+models/
+*.bin
+*.safetensors
+*.pt
+*.onnx
+
+# Données et exports (on garde seulement les posts d'exemple)
+data/*
+!scraper/data/
+!scraper/data/sample_posts.json
+*.csv
+*.parquet
+dump/
+
+# Journaux
+*.log
+logs/
+
+# Éditeurs et systèmes
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
