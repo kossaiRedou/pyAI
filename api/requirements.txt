@@ -18,3 +18,11 @@ transformers>=4.44,<5
 
 # Configuration par variables d'environnement
 pydantic-settings>=2.2
+
+# Tokenizers SentencePiece (modèles XLM-RoBERTa et mDeBERTa)
+sentencepiece>=0.2
+protobuf>=4.25
+
+# Base de données
+pymongo>=4.6
+

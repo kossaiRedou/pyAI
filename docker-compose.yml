@@ -1,0 +1,53 @@
+services:
+  # --- Base de données ---
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"          # accessible depuis ta machine (Compass, mongosh)
+    volumes:
+      - mongo_data:/data/db    # les données survivent à l'arrêt des conteneurs
+    healthcheck:               # "sain" quand Mongo répond au ping
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+#============================================================
+  # --- API : nettoyage + NLP + stockage ---
+  api:
+    build: ./api
+    restart: unless-stopped
+    env_file: .env                         # modèles, seuil, nom de la base...
+    environment:
+      MONGO_URI: mongodb://mongo:27017     # "mongo" = nom du service ci-dessus
+    ports:
+      - "8001:8000"            # ta machine:8001 -> conteneur:8000 (8000 est pris par Windows)
+    volumes:
+      - hf_models:/models      # cache Hugging Face : modèles téléchargés UNE seule fois
+    depends_on:
+      mongo:
+        condition: service_healthy         # attend que Mongo soit prêt
+    healthcheck:               # pas de curl dans l'image slim, on utilise Python
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 600s       # 1er démarrage : téléchargement des modèles (plusieurs minutes)
+
+
+#===============================================================
+  # --- Scraper : collecte et envoi à l'API ---
+  scraper:
+    build: ./scraper
+    env_file: .env
+    environment:
+      API_URL: http://api:8000             # "api" = nom du service, port INTERNE 8000
+    depends_on:
+      api:
+        condition: service_healthy         # attend que l'API ait chargé les modèles
+
+volumes:
+  mongo_data:
+  hf_models:
