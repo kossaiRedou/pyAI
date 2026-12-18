@@ -1,0 +1,4 @@
+# Appels HTTP vers l'API
+requests>=2.31
+# Client officiel de l'API X/Twitter v2
+tweepy>=4.14
